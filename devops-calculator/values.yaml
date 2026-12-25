@@ -1,0 +1,21 @@
+replicaCount: 2
+
+image:
+  repository: maksym1502/devops-calculator
+  # Значення latest - лише шаблон, версію записує GitHub Actions
+  tag: "latest"
+
+service:
+  port: 80
+
+ingress:
+  enabled: true
+  className: traefik
+  path: /
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 96Mi
+  limits:
+    memory: 256Mi
